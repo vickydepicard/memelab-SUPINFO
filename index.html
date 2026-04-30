@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MèmeLab</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital@0;1&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <span class="logo">MèmeLab</span>
+    <nav class="nav">
+      <button class="nav-btn active" data-page="editor">Créer</button>
+      <button class="nav-btn" data-page="gallery">Galerie</button>
+    </nav>
+  </header>
+
+  <!-- APP -->
+  <main class="app">
+
+    <!-- ── PAGE ÉDITEUR ── -->
+    <div id="page-editor" class="page active">
+      <div class="editor">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+          <!-- 01 IMAGE -->
+          <section class="panel">
+            <p class="label">01 — Image</p>
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="imgInput" accept="image/*" />
+              <span class="upload-text">Déposer ou <u>parcourir</u></span>
+            </div>
+            <div class="templates" id="templatesGrid"></div>
+          </section>
+
+          <div class="divider"></div>
+
+          <!-- 02 TEXTE -->
+          <section class="panel">
+            <p class="label">02 — Texte</p>
+
+            <textarea id="textInput" class="input-field" rows="2" placeholder="Votre texte…"></textarea>
+
+            <div class="row2">
+              <div class="field">
+                <span class="field-label">Police</span>
+                <select id="fontSelect" class="input-field">
+                  <option value="Impact">Impact</option>
+                  <option value="Arial Black">Arial Black</option>
+                  <option value="Comic Sans MS">Comic Sans</option>
+                  <option value="Georgia">Georgia</option>
+                  <option value="Courier New">Courier</option>
+                </select>
+              </div>
+              <div class="field">
+                <span class="field-label">Position</span>
+                <select id="textPosition" class="input-field">
+                  <option value="top">Haut</option>
+                  <option value="middle">Centre</option>
+                  <option value="bottom" selected>Bas</option>
+                  <option value="custom">Libre</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Taille — <span id="fontSizeVal">48</span>px</span>
+              <input type="range" id="fontSize" min="12" max="120" value="48" />
+            </div>
+
+            <div class="row2">
+              <div class="field">
+                <span class="field-label">Texte</span>
+                <input type="color" id="textColor" value="#ffffff" />
+              </div>
+              <div class="field">
+                <span class="field-label">Contour</span>
+                <input type="color" id="strokeColor" value="#000000" />
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Épaisseur — <span id="strokeVal">4</span>px</span>
+              <input type="range" id="strokeWidth" min="0" max="20" value="4" />
+            </div>
+
+            <div class="align-row">
+              <button class="align-btn active-align" data-align="left">L</button>
+              <button class="align-btn" data-align="center">C</button>
+              <button class="align-btn" data-align="right">R</button>
+            </div>
+
+            <div class="row2" style="margin-top:.5rem">
+              <button class="btn btn-primary" id="btnAddLayer">+ Ajouter</button>
+              <button class="btn btn-ghost" id="btnUpdateLayer">Modifier</button>
+            </div>
+
+            <div class="field" style="margin-top:.75rem">
+              <span class="field-label">Calques</span>
+              <div id="layersList" class="layers"></div>
+            </div>
+          </section>
+
+          <div class="divider"></div>
+
+          <!-- 03 FILTRES -->
+          <section class="panel">
+            <p class="label">03 — Filtres</p>
+            <div class="field">
+              <span class="field-label">Preset</span>
+              <select id="quickFilter" class="input-field">
+                <option value="none">Aucun</option>
+                <option value="grayscale">Noir &amp; Blanc</option>
+                <option value="sepia">Sépia</option>
+                <option value="invert">Négatif</option>
+                <option value="vintage">Vintage</option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="field-label">Luminosité — <span id="brightnessVal">100</span>%</span>
+              <input type="range" id="brightness" min="0" max="200" value="100" />
+            </div>
+            <div class="field">
+              <span class="field-label">Contraste — <span id="contrastVal">100</span>%</span>
+              <input type="range" id="contrast" min="0" max="200" value="100" />
+            </div>
+            <div class="field">
+              <span class="field-label">Saturation — <span id="saturationVal">100</span>%</span>
+              <input type="range" id="saturation" min="0" max="200" value="100" />
+            </div>
+          </section>
+
+        </aside>
+
+        <!-- CANVAS -->
+        <section class="canvas-area">
+          <div class="canvas-wrap">
+            <canvas id="memeCanvas" width="600" height="600"></canvas>
+          </div>
+          <div class="canvas-bar">
+            <button class="btn btn-ghost" id="btnReset">Réinitialiser</button>
+            <button class="btn btn-primary" id="btnSave">↓ Télécharger</button>
+            <button class="btn btn-ghost" id="btnShare">Partager</button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ── PAGE GALERIE ── -->
+    <div id="page-gallery" class="page">
+      <div class="gallery-wrap">
+        <div class="gallery-head">
+          <span class="label">Galerie — <span id="galleryCount">0</span> mème(s)</span>
+          <button class="btn btn-ghost btn-sm" id="btnClearGallery">Tout effacer</button>
+        </div>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL PARTAGE -->
+  <div class="modal-overlay" id="shareModal">
+    <div class="modal">
+      <p class="label" style="margin-bottom:1.25rem">Partager le mème</p>
+      <div class="share-grid">
+        <button class="share-btn" id="shareTwitter">Twitter / X</button>
+        <button class="share-btn" id="shareFacebook">Facebook</button>
+        <button class="share-btn" id="shareWhatsApp">WhatsApp</button>
+        <button class="share-btn" id="shareCopyLink">Copier lien</button>
+      </div>
+      <button class="btn btn-ghost btn-full" id="btnCloseModal" style="margin-top:1rem">Fermer</button>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
